@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrButton",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrButton",
+  "parent":{
+    "name":"DialedTo11",
+    "path":"DialedTo11.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
