@@ -449,8 +449,7 @@ function spacedTitleSize(_text, _spacing, _padX, _padY, _s = global.textScale) {
 	return [_w * _s, _h * _s];
 }
 
-/// @desc Draws the title letter by letter in fGothic, each on a white "card" with Balatro-style idle motion. (_x, _y) = top-left.
-/// _spacing, _padX, _padY are UNscaled. _s = total scale (pop scale * global.textScale), applied once to everything, including the shadow and bob distances.
+
 /// _juice = 0..1 pop impulse (e.g. set to 1 when the pop-up opens and let the caller decay it) for a quick squash-and-wobble
 function drawSpacedTitle(_x, _y, _text, _spacing, _padX, _padY, _s = global.textScale, _juice = 0) {
 	var _prevFont = draw_get_font();

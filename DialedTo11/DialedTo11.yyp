@@ -23,6 +23,7 @@
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"scrAnimations","path":"scripts/scrAnimations/scrAnimations.yy",},},
     {"id":{"name":"scrButton","path":"scripts/scrButton/scrButton.yy",},},
+    {"id":{"name":"scrPolyhedron","path":"scripts/scrPolyhedron/scrPolyhedron.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",

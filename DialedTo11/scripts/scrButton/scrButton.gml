@@ -1,6 +1,6 @@
 // ======================================================================
 // JUICY BUTTON
-// Needs your tween script (animate, animateUpdate, Ease*, lerpAnim).
+// Needs tween script (animate, animateUpdate, Ease*, lerpAnim).
 // Paste this into a new script asset.
 //
 // USAGE
@@ -17,7 +17,7 @@
 //   x, y, w, h are in real room pixels. Everything else that is a pixel size
 //   (radius, border, shadow, bob, lift, sparks) is written at "1280x720 design
 //   size" and multiplied by the button's scale.
-//   Set it once for the whole game:   global.uiScale = room_width / 1280;
+//   Set once for the whole game:   global.uiScale = room_width / 1280;
 //   or per button with the "scale" option. Default is 1.
 //
 // TEXT
@@ -93,6 +93,8 @@ function Button(_x, _y, _w, _h, _label, _opts = undefined) constructor {
 	wave      = __opt(_opts, "wave",       true);
 	rainbow   = __opt(_opts, "rainbow",    false);
 	attention = __opt(_opts, "attention",  false);
+	shadow = __opt(_opts, "shadow", true);
+	gloss = __opt(_opts, "gloss", true);
 
 	// ---- effects: one master switch, plus a flag for each effect ----
 	// "effects" sets the default for every flag below. Any flag can then be
@@ -137,7 +139,7 @@ function Button(_x, _y, _w, _h, _label, _opts = undefined) constructor {
 	repeatTimer  = 0;
 	attentionTimer = 60 + random(60);
 
-	// ---- tweens (your animate() structs; tweenTo retargets them) ----
+	// ---- tweens (animate() structs; tweenTo retargets them) ----
 	scaleAnim  = animate(1, 1, 1, EaseLinear);   // body scale
 	squashAnim = animate(0, 0, 1, EaseLinear);   // squash (+) / stretch (-), volume-preserving
 	liftAnim   = animate(0, 0, 1, EaseLinear);   // 0 = resting, 1 = lifted (shadow grows)
@@ -470,10 +472,12 @@ function Button(_x, _y, _w, _h, _label, _opts = undefined) constructor {
 		}
 
 		// shadow: drifts further away as the button lifts
-		var _so = lerp(3, 9, _lift) * _u;
-		draw_set_colour(c_black);
-		draw_set_alpha(0.35 * _a);
-		draw_roundrect_colour_ext(-_hw + 2 * _u, -_hh + _so, _hw + 2 * _u, _hh + _so, _r, _r, c_black, c_black, false);
+		if shadow {
+			var _so = lerp(3, 9, _lift) * _u;
+			draw_set_colour(c_black);
+			draw_set_alpha(0.35 * _a);
+			draw_roundrect_colour_ext(-_hw + 2 * _u, -_hh + _so, _hw + 2 * _u, _hh + _so, _r, _r, c_black, c_black, false);
+		}
 
 		// dark border, then the body inside it
 		draw_set_alpha(_a);
@@ -481,8 +485,10 @@ function Button(_x, _y, _w, _h, _label, _opts = undefined) constructor {
 		draw_roundrect_colour_ext(-_hw + _b, -_hh + _b, _hw - _b, _hh - _b, max(0, _r - 2 * _u), max(0, _r - 2 * _u), _col, _col, false);
 
 		// gloss across the top half
-		draw_set_alpha(0.18 * _a);
-		draw_roundrect_colour_ext(-_hw + _b + 2 * _u, -_hh + _b + 2 * _u, _hw - _b - 2 * _u, 0, max(0, _r - 4 * _u), max(0, _r - 4 * _u), c_white, c_white, false);
+		if (gloss) {
+		    draw_set_alpha(0.18 * _a);
+		    draw_roundrect_colour_ext(-_hw + _b + 2 * _u, -_hh + _b + 2 * _u, _hw - _b - 2 * _u, 0, max(0, _r - 4 * _u), max(0, _r - 4 * _u), c_white, c_white, false);
+		}
 
 		// hold-to-confirm fill
 		if (holdProgress > 0.01) {

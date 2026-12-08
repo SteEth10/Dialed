@@ -3,17 +3,17 @@ numberIndex = 0;
 
 numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-shopWidth = 300;
-shopHeight = 300;
+shopWidth = 400;
+shopHeight = 400;
 
 shopActive = false;
 shopWasActive = false;
 
-shopStartX = 300;
+shopStartX = 200;
 shopStartY = -1000;
 
-shopTargetX = 300;
-shopTargetY = 300;
+shopTargetX = 200;
+shopTargetY = 200;
 
 shopCurrentX = shopStartX;
 shopCurrentY = shopStartY;
@@ -42,7 +42,7 @@ numberUpButton = new Button(
 
 endShopButton = new Button(
     shopCurrentX + shopWidth / 2,
-    shopCurrentY + shopHeight - 20,
+    shopCurrentY + shopHeight,
     200,
     70,
     "End Shop",
@@ -58,7 +58,50 @@ endShopButton = new Button(
     }
 );
 
+consumableSlots = 4; 
+for (var i = 0; i < consumableSlots; i++) {
+consumableButton[i] = new Button( 
+	shopCurrentX + (shopWidth / consumableSlots) * (i+0.5), //remember to check step for real move changes
+    shopCurrentY + ((shopHeight/2 / consumableSlots) * (i+0.5)) + shopHeight/8,
+	80, 
+	100, 
+	"", {
+    effects: false,
+    radius:  0,                          // square corners (0 = sharp)
+    border:  2,
+    color:      c_ltgray,
+    hoverColor: c_white,
+    textColor:  c_black,
+	shadow: false,
+	gloss: false,
+    onClick: method(self, function() {
+        show_debug_message("clicked");
+    })
+});
+}
+
 #endregion
+
+#region wire cubes
+
+/// @desc One colour per number (0..10), walking round the colour wheel from aqua.
+function numberColour(_index) {
+	return make_colour_hsv((128 + _index * 23) mod 256, 190, 255);
+}
+
+lastNumber = number; //for colour switching
+
+
+// Both cubes spin round one fixed, slightly tilted axis: a single axis turns at an even
+// rate, so the motion reads as one continuous spin (three-axis tumbling rocks).
+var _spin = { colour: numberColour(0), style: "axis", axis: [0.2, 0.8, 0.5], speed: 0, solid: true };   // solid: false shows every edge
+wireCubes = [
+	new WireVFX(x, y, 64, _spin),
+	new WireVFX(x, y, 64, { colour: _spin.colour, style: "axis", axis: _spin.axis, speed: 0, solid: _spin.solid, ax: -45, ay: -45, az: -35 })
+];
+
+#endregion
+
 //rotateAnimX        = animate(xAngle, targetRotateDown, 30, EaseLinear);
 //rotateAnimZ        = animate(zAngle, targetRotateAround, 30, EaseLinear);
 //cameraDistanceAnim = animate(cameraDistance, targetCameraDistanceDown, 30, EaseLinear);
