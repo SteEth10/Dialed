@@ -121,3 +121,7 @@ function numberUp() {
     }
 
 }
+
+global.cards = scrCards();
+show_debug_message(global.cards[0].name);
+show_debug_message(global.cards[0].desc);
