@@ -21,6 +21,11 @@ shopCurrentY = shopStartY;
 animX = animate(shopStartX, shopStartX, 1, EaseLinear);
 animY = animate(shopStartY, shopStartY, 1, EaseLinear);
 
+consumableSlots = 4; 
+
+global.cards = scrCards();
+shopCards = array_create(consumableSlots, undefined);
+
 #region buttons
 
 buttonScale = 1;
@@ -58,7 +63,7 @@ endShopButton = new Button(
     }
 );
 
-consumableSlots = 4; 
+
 for (var i = 0; i < consumableSlots; i++) {
 consumableButton[i] = new Button( 
 	shopCurrentX + (shopWidth / consumableSlots) * (i+0.5), //remember to check step for real move changes
@@ -107,6 +112,15 @@ wireCubes = [
 //cameraDistanceAnim = animate(cameraDistance, targetCameraDistanceDown, 30, EaseLinear);
 
 //step    zAngle = animateUpdate(rotateAnimZ);
+function genShopCards(){
+	for(var i = 0; i < consumableSlots; i++){
+		var randomIndex = irandom(array_length(global.cards)-1);
+		
+		shopCards[i] = global.cards[randomIndex];
+		show_debug_message(global.cards[randomIndex].name);
+		show_debug_message(global.cards[randomIndex].desc);
+	}
+}
 
 function numberUp() {
 
@@ -116,12 +130,11 @@ function numberUp() {
 
         if (number mod 11 == 0) {
             shopActive = true;
+			genShopCards();
         }
 
     }
 
 }
 
-global.cards = scrCards();
-show_debug_message(global.cards[0].name);
-show_debug_message(global.cards[0].desc);
+

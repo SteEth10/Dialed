@@ -17,6 +17,23 @@ for (var i = 0; i < consumableSlots; i++) {
 consumableButton[i].draw();
 }
 
+for (var i = 0; i < consumableSlots; i++){
+	var currentCard = shopCards[i];
+	
+	if(currentCard != undefined){
+		draw_sprite_ext(
+			currentCard.sprite,
+			0,
+			consumableButton[i].x,
+			consumableButton[i].y,
+			0.5,
+			0.5,
+			0,
+			c_white,
+			1
+			);
+	}
+}
 
 for (var i = 0; i < array_length(wireCubes); i++) {
 	wireCubes[i].draw();
