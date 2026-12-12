@@ -23,11 +23,11 @@ for (var i = 0; i < consumableSlots; i++){
 	if(currentCard != undefined){
 		draw_sprite_ext(
 			currentCard.sprite,
-			0,
+			currentCard.frameIndex,
 			consumableButton[i].x,
 			consumableButton[i].y,
-			0.5,
-			0.5,
+			1,
+			1,
 			0,
 			c_white,
 			1

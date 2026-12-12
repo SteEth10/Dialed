@@ -118,7 +118,7 @@ function genShopCards(){
 		
 		shopCards[i] = global.cards[randomIndex];
 		show_debug_message(global.cards[randomIndex].name);
-		show_debug_message(global.cards[randomIndex].desc);
+		//show_debug_message(global.cards[randomIndex].desc);
 	}
 }
 
