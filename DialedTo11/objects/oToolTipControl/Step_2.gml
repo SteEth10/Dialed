@@ -1,0 +1,2 @@
+uiTooltipUpdate(global.tooltip);
+

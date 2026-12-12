@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrUI",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrUI",
+  "parent":{
+    "name":"DialedTo11",
+    "path":"DialedTo11.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

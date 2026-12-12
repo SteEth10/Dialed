@@ -1,0 +1,1 @@
+uiTooltipDraw(global.tooltip);
