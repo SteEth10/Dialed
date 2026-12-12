@@ -1,5 +1,6 @@
-function scrCreateCard(_name, _bonus, _desc, _sprite, _heartGain, _heartLoss, _timeGain, _timeLoss, _specialEffect) constructor{ 
+function scrCreateCard(_name, _cost, _bonus, _desc, _sprite, _heartGain, _heartLoss, _timeGain, _timeLoss, _specialEffect) constructor{ 
 	name = _name;
+	cost = _cost;
 	bonus = _bonus;
 	desc = _desc;
 	sprite = _sprite;
