@@ -1,6 +1,5 @@
-draw_set_colour(make_colour_rgb(30, 40, 45));
-draw_rectangle(x - itemWidth / 2, y - itemHeight / 2,
-               x + itemWidth / 2, y + itemHeight / 2, false);
+//draw_set_colour(make_colour_rgb(30, 40, 45));
+//draw_rectangle(x - itemWidth / 2, y - itemHeight / 2, x + itemWidth / 2, y + itemHeight / 2, false);
 draw_set_colour(c_white);
 
 var halfWidth = itemWidth/2;

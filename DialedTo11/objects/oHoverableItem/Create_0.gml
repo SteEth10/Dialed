@@ -1,11 +1,21 @@
-itemWidth  = sprite_get_width(Sprite1);
-itemHeight = sprite_get_height(Sprite1);
+// Have a fallback if struct does not pass through
+if (!variable_instance_exists(id, "card")) card = undefined;
 
-itemTitleText       = "Title";
-itemDescriptionText = "Description: this guy goes on for a long time. Rico was hungry so he ate some food. That food was very very yummy. Rico was happy with his food."
+if (card != undefined) {
+    activeSprite        = card.sprite;
+    activeSubimage      = card.frameIndex;
+    itemTitleText       = card.name;
+    itemDescriptionText = card.desc;
+} else {
+    activeSprite        = Sprite1;
+    activeSubimage      = 0;
+    itemTitleText       = "Title";
+    itemDescriptionText = "Description...";
+}
 
-activeSprite = Sprite1;
-activeSubimage = 0;
+itemWidth  = sprite_get_width(activeSprite);
+itemHeight = sprite_get_height(activeSprite);
+
 
 
 //Visual Vertex shifting
@@ -17,7 +27,7 @@ rotZ = 0;
 cameraZ = 2000;
 fov = 40
 
-maxTilt = 20;
+maxTilt = 25;
 tiltSpeed = 0.05;
 
 mouseOverCard = false;
@@ -112,4 +122,6 @@ function convert3Dto2D(_x, _y, _z, _cameraZ, _fov) {
 	];
 }
 	
+	
+
 

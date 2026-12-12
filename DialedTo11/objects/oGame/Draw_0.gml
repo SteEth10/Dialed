@@ -2,6 +2,10 @@ draw_text(x, y, numberIndex);
 
 numberUpButton.draw();
 
+for (var i = 0; i < array_length(wireCubes); i++) {
+	wireCubes[i].draw();
+}
+
 draw_roundrect_colour(
     shopCurrentX,
     shopCurrentY,
@@ -18,7 +22,7 @@ consumableButton[i].draw();
 }
 
 for (var i = 0; i < consumableSlots; i++){
-	var currentCard = shopCards[i];
+	var currentCard = global.shopCards[i];
 	
 	if(currentCard != undefined){
 		draw_sprite_ext(
@@ -35,8 +39,14 @@ for (var i = 0; i < consumableSlots; i++){
 	}
 }
 
-for (var i = 0; i < array_length(wireCubes); i++) {
-	wireCubes[i].draw();
-}
 
+
+/*
+if array_length(global.cardInventory) > 0 {
+	for(var i = 0; i < array_length(global.cardInventory); i++;){
+		var stringList = "";
+		stringList += global.cardInventory[i].name;
+		draw_text(mouse_x, mouse_y + string_height(stringList)*i, stringList);
+	}
+}
 

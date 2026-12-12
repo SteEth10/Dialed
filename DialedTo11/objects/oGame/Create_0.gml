@@ -1,6 +1,9 @@
 number = 0;
 global.numberIndex = 0;
 
+global.cardInventory = []
+previousInventorySize = 0;
+
 numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 shopWidth = 400;
@@ -24,7 +27,7 @@ animY = animate(shopStartY, shopStartY, 1, EaseLinear);
 consumableSlots = 4; 
 
 global.cards = scrCards();
-shopCards = array_create(consumableSlots, undefined);
+global.shopCards = array_create(consumableSlots, undefined);
 
 #region buttons
 
@@ -80,9 +83,9 @@ consumableButton[i] = new Button(
 	shadow: false,
 	gloss: false,
     onClick: method(self, function() {
-        show_debug_message("clicked");
-    })
-});
+        show_debug_message("clicked"); // check step event for buy card logic
+		})	
+	});
 }
 
 #endregion
@@ -116,7 +119,7 @@ function genShopCards(){
 	for(var i = 0; i < consumableSlots; i++){
 		var randomIndex = irandom(array_length(global.cards)-1);
 		
-		shopCards[i] = global.cards[randomIndex];
+		global.shopCards[i] = global.cards[randomIndex];
 		show_debug_message(global.cards[randomIndex].name);
 		//show_debug_message(global.cards[randomIndex].desc);
 	}
@@ -138,3 +141,13 @@ function numberUp() {
 }
 
 
+//Draw cards in inventory
+
+//In hand
+
+seperation = 100;
+
+//global.cards? or global.cardsInventory?
+
+cardXOrigin = 300;
+cardYOrigin = 700;
