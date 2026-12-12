@@ -108,7 +108,7 @@ function uiTooltipDraw(tooltip) {
     var scale = tooltip.scale;
     if (scale < 0.02) exit;   // hidden (also skips the tiny negative overshoot)
 
-    var halfWidth  = tooltip.width / 2;
+    var halfWidth  = tooltip.width / 2 +5; //buffer for the sides (+5)
     var halfHeight = tooltip.height / 2;
 
     // Centered above the anchor, then kept fully on screen.
@@ -119,7 +119,8 @@ function uiTooltipDraw(tooltip) {
     var scaledHalfWidth  = halfWidth * scale;
     var scaledHalfHeight = halfHeight * scale;
     var borderThickness  = 3;
-
+	
+	
     draw_set_alpha(min(scale, 1));
 
     // Border = a slightly bigger rounded rect under the fill.
@@ -131,19 +132,34 @@ function uiTooltipDraw(tooltip) {
                        centerX + scaledHalfWidth - borderThickness, centerY + scaledHalfHeight - borderThickness, 11, 11, false);
 
     // Text: both lines centered horizontally, anchored at their top edge.
-    draw_set_font(UI_TOOLTIP_FONT);
-    draw_set_halign(fa_center);
-    draw_set_valign(fa_top);
+	 // Title
+	draw_set_font(UI_TOOLTIP_FONT);
+	draw_set_halign(fa_center);
+	draw_set_valign(fa_top);
 
-    var titleTopY = centerY - scaledHalfHeight + UI_TOOLTIP_PADDING_PIXELS * scale;
-    draw_set_colour(c_white);
-    draw_text_transformed(centerX, titleTopY, tooltip.titleText, scale, scale, 0);
+	var titleTopY    = centerY - scaledHalfHeight + UI_TOOLTIP_PADDING_PIXELS * scale;
+	var titlePillHalf = (min(UI_TOOLTIP_MAX_TEXT_WIDTH, string_width(tooltip.titleText)) / 2 + 5) * scale;
+	var titlePillH    = string_height_ext(tooltip.titleText, -1, UI_TOOLTIP_MAX_TEXT_WIDTH) * scale;
 
-    var descriptionTopY = titleTopY + (tooltip.titleheight + 4) * scale;
-    draw_set_colour(make_colour_rgb(200, 210, 215));
-    draw_text_ext_transformed(centerX, descriptionTopY, tooltip.descriptionText,
-                              -1, UI_TOOLTIP_MAX_TEXT_WIDTH, scale, scale, 0);
+	draw_set_colour(c_white);
+	draw_roundrect_ext(centerX - titlePillHalf, titleTopY,
+	                   centerX + titlePillHalf, titleTopY + titlePillH,
+	                   20 * scale, 20 * scale, false);
+	draw_set_colour(c_black);
+	draw_text_transformed(centerX, titleTopY, tooltip.titleText, scale, scale, 0);
 
+	// Description
+	var descriptionTopY = titleTopY + (tooltip.titleheight + 4) * scale;
+	var descPillHalf    = (min(UI_TOOLTIP_MAX_TEXT_WIDTH, string_width(tooltip.descriptionText)) / 2 + 5) * scale;
+	var descPillH       = string_height_ext(tooltip.descriptionText, -1, UI_TOOLTIP_MAX_TEXT_WIDTH) * scale;
+
+	draw_set_colour(c_white);
+	draw_roundrect_ext(centerX - descPillHalf, descriptionTopY,
+	                   centerX + descPillHalf, descriptionTopY + descPillH,
+	                   10 * scale, 10 * scale, false);
+	draw_set_colour(c_black);
+	draw_text_ext_transformed(centerX, descriptionTopY, tooltip.descriptionText,
+	                          -1, UI_TOOLTIP_MAX_TEXT_WIDTH, scale, scale, 0);
     // Put the drawing settings back the way we found them.
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
