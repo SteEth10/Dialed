@@ -9,4 +9,6 @@ function scrCreateCard(_name, _cost, _bonus, _desc, _sprite, _heartGain, _heartL
 	timeGain = _timeGain;
 	timeLoss = _timeLoss;
 	specialEffect = _specialEffect;
+	
+	counter = 0;
 }
