@@ -15,9 +15,7 @@ function scrCards(){
 			if(global.numberIndex = 7){
 				return true;	
 			}
-			else{
-				return false;	
-			}
+			return false;
 	}
 ));
 
@@ -87,9 +85,7 @@ array_push(cards, new scrCreateCard(
 			if(global.numberIndex = 5){
 				return true;	
 			}
-			else{
-				return false;	
-			}
+			retrun false;
 	}
 ));
 
@@ -107,9 +103,7 @@ array_push(cards, new scrCreateCard(
 			if(global.numberIndex = 1){
 				return true;	
 			}
-			else{
-				return false;	
-			}
+			return false;
 	}
 ));
 
@@ -138,5 +132,95 @@ array_push(cards, new scrCreateCard(
 	0,
 	0
 ));
+array_push(cards, new scrCreateCard(
+	"Cash Back",
+	15,
+	10,
+	"Every fifth hit earns $10",
+	sTest5,
+	0,
+	0,
+	0,
+	0,
+	function effectCheck(){
+		counter++;
+		if counter = 5 {
+			counter = 0;
+			return true
+		}
+		return false;
+	}
+));
+
+array_push(cards, new scrCreateCard(
+	"Month to Month",
+	15,
+	10,
+	"Every fifth hit earns $10",
+	sTest5,
+	0,
+	0,
+	0,
+	0,
+	function effectCheck(){
+		counter++;
+		if counter = 4 {
+			if irandom(3)==0{
+				counter = 0;
+				return true
+			}
+		}
+		return false;
+	}
+));
+
+array_push(cards, new scrCreateCard(
+	"Lucky Break",
+	20,
+	10,
+	"Every third hit has a 50% chance to earn 10$",
+	sTest5,
+	0,
+	0,
+	0,
+	0,
+	function effectCheck(){
+		counter++;
+		if counter = 3 {
+			if irandom(1)==0{
+				counter = 0;
+				return true
+			}
+		}
+		return false;
+	}
+));
+
+array_push(cards, new scrCreateCard(
+	"Clockwork",
+	20,
+	0,
+	"Every hit earns +1 second",
+	sTest5,
+	0,
+	0,
+	1,
+	0,
+	0
+));
+
+array_push(cards, new scrCreateCard(
+	"Jackpot",
+	30,
+	25,
+	"Every 20th hit earns an additional 25$",
+	sTest5,
+	0,
+	0,
+	1,
+	0,
+	0
+));
+
 return cards;
 }
