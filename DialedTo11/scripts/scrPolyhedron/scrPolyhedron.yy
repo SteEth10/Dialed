@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scrPolyhedron",
   "parent":{
-    "name":"DialedTo11",
-    "path":"DialedTo11.yyp",
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

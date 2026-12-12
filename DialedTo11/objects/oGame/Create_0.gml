@@ -2,13 +2,14 @@ number = 0;
 global.numberIndex = 0;
 
 global.cardInventory = []
+global.hoveredCard = noone; //set every End Step by findHoveredCard
 previousInventorySize = 0;
 
 numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 HP = 3;
 maxHP = 3;
-heartRowX = 900;
+heartRowX = 1000;
 heartRowY = 100;
 heartOffset = 100;
 
@@ -34,6 +35,15 @@ consumableSlots = 4;
 
 global.cards = scrCards();
 global.shopCards = array_create(consumableSlots, undefined);
+
+//Draw cards in inventory
+
+//In hand
+
+cardXOrigin  = 300;
+cardYOrigin  = 1000;
+seperation   = 100;    // preferred gap between cards
+handMaxWidth = 800;   // hard limit: left edge of first card to right edge of last
 
 #region buttons
 
@@ -148,13 +158,3 @@ function numberUp() {
 }
 
 
-//Draw cards in inventory
-
-//In hand
-
-seperation = 100;
-
-//global.cards? or global.cardsInventory?
-
-cardXOrigin = 300;
-cardYOrigin = 700;

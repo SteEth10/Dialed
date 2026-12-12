@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndButtonClick",
   "parent":{
-    "name":"DialedTo11",
-    "path":"DialedTo11.yyp",
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

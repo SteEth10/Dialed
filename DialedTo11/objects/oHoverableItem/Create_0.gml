@@ -13,8 +13,20 @@ if (card != undefined) {
     itemDescriptionText = "Description...";
 }
 
-itemWidth  = sprite_get_width(activeSprite);
-itemHeight = sprite_get_height(activeSprite);
+baseWidth  = sprite_get_width(activeSprite);
+baseHeight = sprite_get_height(activeSprite);
+itemWidth  = baseWidth;
+itemHeight = baseHeight;
+
+//hand layout, layoutHand overwrites these
+cardScale   = 1;
+targetScale = 1;
+targetX     = x;
+handDepth   = -999;
+
+//hover pop, multiplied on top of the layout scale
+hoverScale    = 1;
+hoverScaleMax = 1.2; //how big the hovered card gets
 
 
 
@@ -28,9 +40,10 @@ cameraZ = 2000;
 fov = 40
 
 maxTilt = 25;
-tiltSpeed = 0.05;
+tiltSpeed = 0.12;
 
-mouseOverCard = false;
+mouseInCard   = false; //mouse is inside this card's hover area
+mouseOverCard = false; //this card won the hover, only one card at a time
 
 //Position of card in 3D world
 posX = 0;
@@ -122,6 +135,7 @@ function convert3Dto2D(_x, _y, _z, _cameraZ, _fov) {
 	];
 }
 	
-	
-
+//hardcoded anim to move up into room view
+moveUp = 300;
+animUp = animate(y, y - moveUp, 60, EaseOutCubic);
 

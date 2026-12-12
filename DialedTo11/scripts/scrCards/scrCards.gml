@@ -244,7 +244,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"First and last, please",
+	"First and last",
 	25,
 	0,
 	"First number and last number earns the median of the two number values in $ when hit",
