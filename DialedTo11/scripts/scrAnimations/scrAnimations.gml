@@ -413,16 +413,16 @@ function lerpAnim(_current, _target, _speed = 0.2, _snapThreshold = 0.5) {
 	return lerp(_current, _target, _speed);
 }
 
-
-function animateExternalSprite(_sprite) {
+///@desc optional offset in seconds
+function animateExternalSprite(_sprite, _offset = 0) {
     var _speed = sprite_get_speed(_sprite);
-    var _seconds = current_time / 1000;
+    var _seconds = current_time / 1000 + _offset;
 
     if (sprite_get_speed_type(_sprite) == spritespeed_framespersecond) {
         var _frames = _seconds * _speed;
     } else {
         // frames per game frame -> convert using the game's fps
-        var _frames = _seconds * game_get_speed(gamespeed_fps) * _speed;
+        var _frames = _seconds * game_get_speed(gamespeed_fps) * _speed ;
     }
 
     return floor(_frames) mod sprite_get_number(_sprite);

@@ -6,6 +6,12 @@ previousInventorySize = 0;
 
 numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+HP = 3;
+maxHP = 3;
+heartRowX = 900;
+heartRowY = 100;
+heartOffset = 100;
+
 shopWidth = 400;
 shopHeight = 400;
 
@@ -130,6 +136,7 @@ function numberUp() {
     if (!shopActive) {
 
         number++;
+		screenShake(numberIndex*2) //change when switching values to the switched value
 		
         if (number mod 11 == 0) {
             shopActive = true;
