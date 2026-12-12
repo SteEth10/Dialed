@@ -54,6 +54,7 @@
     {"id":{"name":"sndSwoosh2","path":"sounds/sndSwoosh2/sndSwoosh2.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
     {"id":{"name":"sCard","path":"sprites/sCard/sCard.yy",},},
+    {"id":{"name":"sHeart","path":"sprites/sHeart/sHeart.yy",},},
     {"id":{"name":"sItems","path":"sprites/sItems/sItems.yy",},},
     {"id":{"name":"Sprite1","path":"sprites/Sprite1/Sprite1.yy",},},
     {"id":{"name":"sTest1","path":"sprites/sTest1/sTest1.yy",},},

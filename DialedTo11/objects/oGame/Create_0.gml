@@ -68,14 +68,14 @@ for (var i = 0; i < consumableSlots; i++) {
 consumableButton[i] = new Button( 
 	shopCurrentX + (shopWidth / consumableSlots) * (i+0.5), //remember to check step for real move changes
     shopCurrentY + ((shopHeight/2 / consumableSlots) * (i+0.5)) + shopHeight/8,
-	80, 
-	100, 
+	85, 
+	105, 
 	"", {
     effects: false,
     radius:  0,                          // square corners (0 = sharp)
-    border:  2,
+    border:  5,
     color:      c_ltgray,
-    hoverColor: c_white,
+    hoverColor: c_navy,
     textColor:  c_black,
 	shadow: false,
 	gloss: false,
