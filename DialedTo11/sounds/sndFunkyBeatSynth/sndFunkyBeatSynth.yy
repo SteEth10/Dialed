@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndFunkyBeatSynth",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":63.611065,
+  "exportDir":"",
+  "name":"sndFunkyBeatSynth",
+  "parent":{
+    "name":"DialedTo11",
+    "path":"DialedTo11.yyp",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndFunkyBeatSynth.wav",
+  "volume":1.0,
+}
