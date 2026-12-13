@@ -60,9 +60,26 @@ for (var i = 0; i < consumableSlots; i++) {
 consumableButton[i].x = shopCurrentX + (shopWidth / consumableSlots) * (i+0.5);
 consumableButton[i].y = shopCurrentY + ((shopHeight/2 / consumableSlots) * (i+0.5)) + shopHeight/8;
 
-if consumableButton[i].update(mouse_x, mouse_y) { buyCard(i); } //creates oHoverable items and assigns the right struct values to it
+var _shopCard = global.shopCards[i];
+var _clicked = consumableButton[i].update(mouse_x, mouse_y);
+
+if (shopActive && _shopCard != undefined && _clicked) { 
+	if(cash >= _shopCard.cost){
+		cash -= _shopCard.cost;
+		buyCard(i); 
+		checkCardBonus(); 
+	} //creates oHoverable items and assigns the right struct values to it
+	else{ show_debug_message("NOT ENOUGH CASH!");
+	}
 }
+}
+if(!shopActive && timer > 0){
+	timer = max(0, timer - (delta_time / 1000000));
 	
+	if(timer <= 0 ){
+	show_debug_message("TIMES UP!");	
+	}
+}
 
 // Update buttons
 standButton.update(mouse_x, mouse_y);

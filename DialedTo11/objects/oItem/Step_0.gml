@@ -1,5 +1,6 @@
-if (state == "idle" && mouse_check_button_released(mb_left) and 
-	position_meeting(mouse_x, mouse_y, id)) {
+selected = position_meeting(mouse_x, mouse_y, id);
+
+if (state == "idle" and mouse_check_button_released(mb_left)) and selected {
 		
     moveToUseX = animate(x, targetScreenX, moveSpd * 60, EaseInCubic);
     moveToUseY = animate(y, targetScreenY, moveSpd * 60, EaseInCubic);

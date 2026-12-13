@@ -32,10 +32,7 @@ handDepth   = -999;
 hoverScale    = 1;
 hoverScaleMax = 1.2; //how big the hovered card gets
 
-
-
 //Visual Vertex shifting
-
 rotX = 0;
 rotY = 0;
 rotZ = 0;

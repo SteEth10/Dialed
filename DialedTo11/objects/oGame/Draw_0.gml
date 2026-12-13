@@ -50,6 +50,17 @@ for (var i = 0; i < maxHP; i++;) {
 draw_text(mouse_x, mouse_y - 30, global.numberArray);
 
 
+//cash
+draw_set_halign(fa_center);
+draw_set_valign(fa_top);
+draw_set_colour(c_lime);
+draw_text_transformed(room_width / 2, 24, "$" + string(cash), 2, 2, 0);
+
+//time
+draw_set_colour(timer <= 10 ? c_red : c_white);
+draw_text_transformed(room_width / 2, 64, "TIME: " + string_format(timer, 1, 1) + "s", 1.5, 1.5, 0);
+draw_set_halign(fa_left);
+/*
 if array_length(global.cardInventory) > 0 {
 	for(var i = 0; i < array_length(global.cardInventory); i++;){
 		var stringList = "";
