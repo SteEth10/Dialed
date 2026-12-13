@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndButtonClick",
   "parent":{
-    "name":"SFX",
-    "path":"folders/SFX.yy",
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

@@ -40,6 +40,11 @@ for (var i = 0; i < consumableSlots; i++){
 }
 
 
+for (var i = 0; i < maxHP; i++;) {
+	if (i < HP) {
+    draw_sprite(sHeart, animateExternalSprite(sHeart), heartRowX + heartOffset * i, heartRowY);
+} else {	draw_sprite(sHeartBroken, 0, heartRowX + heartOffset * i, heartRowY); }
+}
 
 /*
 if array_length(global.cardInventory) > 0 {
