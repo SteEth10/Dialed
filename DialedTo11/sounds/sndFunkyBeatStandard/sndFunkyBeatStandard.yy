@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndFunkyBeatStandard",
   "parent":{
-    "name":"DialedTo11",
-    "path":"DialedTo11.yyp",
+    "name":"SFX",
+    "path":"folders/SFX.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

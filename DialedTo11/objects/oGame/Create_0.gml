@@ -4,7 +4,7 @@ global.numberIndex = 0;
 global.cardInventory = []
 previousInventorySize = 0;
 
-numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+global.numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 shopWidth = 400;
 shopHeight = 400;
@@ -122,6 +122,22 @@ function genShopCards(){
 		global.shopCards[i] = global.cards[randomIndex];
 		show_debug_message(global.cards[randomIndex].name);
 		//show_debug_message(global.cards[randomIndex].desc);
+	}
+}
+function checkCardBonus(){
+	var _prevStats = variable_clone(global.card_stats);
+	global.card_stats = variable_clone(global.base_card_stats);
+	for(var i = 0; i < array_length(global.cardInventory); i++){
+		var tempCard = global.cardInventory[i];	
+		for(var j = 0; j <array_length(global.numberArray); j++){
+				global.card_stats[j] += tempCard.bonus;
+		}
+		
+	}
+	for(var i = 0; i < array_length(global.card_stats); i++){
+		if (global.card_stats[i] > _prevStats[i]){
+			global.card_flash[i] = 1.0;	
+		}
 	}
 }
 

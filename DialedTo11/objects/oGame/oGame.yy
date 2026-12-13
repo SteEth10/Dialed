@@ -10,8 +10,8 @@
   "name":"oGame",
   "overriddenProperties":[],
   "parent":{
-    "name":"DialedTo11",
-    "path":"DialedTo11.yyp",
+    "name":"Objects",
+    "path":"folders/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

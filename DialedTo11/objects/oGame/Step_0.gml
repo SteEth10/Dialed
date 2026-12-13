@@ -48,7 +48,7 @@ for (var i = 0; i < consumableSlots; i++) {
 consumableButton[i].x = shopCurrentX + (shopWidth / consumableSlots) * (i+0.5);
 consumableButton[i].y = shopCurrentY + ((shopHeight/2 / consumableSlots) * (i+0.5)) + shopHeight/8;
 
-if consumableButton[i].update(mouse_x, mouse_y) { buyCard(i); } //creates oHoverable items and assigns the right struct values to it
+if consumableButton[i].update(mouse_x, mouse_y) { buyCard(i); checkCardBonus(); } //creates oHoverable items and assigns the right struct values to it
 }
 	
 
