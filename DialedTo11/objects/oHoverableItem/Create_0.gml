@@ -1,3 +1,5 @@
+array_push(global.physicalCardIDs, id);
+
 // Have a fallback if struct does not pass through
 if (!variable_instance_exists(id, "card")) card = undefined;
 
@@ -17,6 +19,8 @@ baseWidth  = sprite_get_width(activeSprite);
 baseHeight = sprite_get_height(activeSprite);
 itemWidth  = baseWidth;
 itemHeight = baseHeight;
+
+drawKillSprite = false;
 
 //hand layout, layoutHand overwrites these
 cardScale   = 1;

@@ -1,14 +1,15 @@
-numberIndex = number mod 11; // no eleven rn, put 12 for 11 to be present
+global.numberIndex = number mod 11; // no eleven rn, put 12 for 11 to be present
 
 // wire cubes: squash and stretch + new colour whenever the number changes
 if (number != lastNumber) {
 	lastNumber = number;
-	var _col = numberColour(numberIndex);
+	var _col = numberColour(global.numberArray[global.numberIndex]);
+	if (standFadeTimer > 0) _col = c_gray; // Stand: fade to gray first, real colour comes after the timer
 
 
-	var _slowDownAmount = 1.5;
-	var _level = numberIndex;
-	var _speed = power(1.75, numberIndex/_slowDownAmount); //exponential speed increase slower by division
+	var _slowDownAmount = 2;
+	var _level = global.numberArray[global.numberIndex];
+	var _speed = power(1.75, global.numberArray[global.numberIndex]/_slowDownAmount); //exponential speed increase slower by division
 
 	// same speed and direction for both, so they stay locked together
 	for (var i = 0; i < array_length(wireCubes); i++) {
@@ -16,6 +17,17 @@ if (number != lastNumber) {
 		wireCubes[i].setSpeed(_speed);
 	}
 }
+// Stand gray-out: when the timer runs out, fade back to this number's colour
+if (standFadeTimer > 0) {
+	standFadeTimer--;
+	if (standFadeTimer == 0) {
+		var _back = numberColour(global.numberArray[global.numberIndex]);
+		for (var i = 0; i < array_length(wireCubes); i++) {
+			wireCubes[i].setColour(_back);
+		}
+	}
+}
+
 for (var i = 0; i < array_length(wireCubes); i++) {
 	wireCubes[i].update();
 }
@@ -53,7 +65,9 @@ if consumableButton[i].update(mouse_x, mouse_y) { buyCard(i); } //creates oHover
 	
 
 // Update buttons
-numberUpButton.update(mouse_x, mouse_y);
+standButton.update(mouse_x, mouse_y);
+
+hitButton.update(mouse_x, mouse_y);
 
 endShopButton.update(mouse_x, mouse_y);
 

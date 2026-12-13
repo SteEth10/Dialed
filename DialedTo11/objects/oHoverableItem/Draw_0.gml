@@ -84,3 +84,33 @@ draw_vertex_texture(x + screen[3][0], y + screen[3][1], 0, 1);
 
 draw_primitive_end();
 #endregion
+
+
+if drawKillSprite {
+var _tex2 = sprite_get_texture(sKill, 0);
+#region DRAW 3D QUAD
+draw_primitive_begin_texture(pr_trianglelist, _tex2);
+
+// TRIANGLE 1
+// Top-left
+draw_vertex_texture(x + screen[0][0], y + screen[0][1], 0, 0);
+
+// Top-right
+draw_vertex_texture(x + screen[1][0], y + screen[1][1], 1, 0);
+
+// Bottom-right
+draw_vertex_texture(x + screen[2][0], y + screen[2][1], 1, 1);
+
+// TRIANGLE 2
+// Top-left
+draw_vertex_texture(x + screen[0][0], y + screen[0][1], 0, 0);
+
+// Bottom-right
+draw_vertex_texture(x + screen[2][0], y + screen[2][1], 1, 1);
+
+// Bottom-left
+draw_vertex_texture(x + screen[3][0], y + screen[3][1], 0, 1);
+
+draw_primitive_end();
+#endregion
+}

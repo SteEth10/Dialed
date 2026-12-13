@@ -19,3 +19,9 @@ selected = true;
 image_speed = 0;
 
 usageTimer = 60*1;
+
+item = image_index;
+
+effectApplied = false;
+
+depth = 1;

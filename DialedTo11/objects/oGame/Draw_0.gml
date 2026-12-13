@@ -1,6 +1,7 @@
-draw_text(x, y, numberIndex);
+draw_text(x, y, global.numberArray[global.numberIndex]);
 
-numberUpButton.draw();
+hitButton.draw();
+standButton.draw();
 
 for (var i = 0; i < array_length(wireCubes); i++) {
 	wireCubes[i].draw();
@@ -46,7 +47,9 @@ for (var i = 0; i < maxHP; i++;) {
 } else {	draw_sprite(sHeartBroken, 0, heartRowX + heartOffset * i, heartRowY); }
 }
 
-/*
+draw_text(mouse_x, mouse_y - 30, global.numberArray);
+
+
 if array_length(global.cardInventory) > 0 {
 	for(var i = 0; i < array_length(global.cardInventory); i++;){
 		var stringList = "";

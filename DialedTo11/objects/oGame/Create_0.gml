@@ -1,7 +1,8 @@
 number = 0;
 global.numberIndex = 0;
 
-global.cardInventory = []
+global.cardInventory = [];
+global.physicalCardIDs = [];
 global.hoveredCard = noone; //set every End Step by findHoveredCard
 previousInventorySize = 0;
 
@@ -9,7 +10,7 @@ numberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 HP = 3;
 maxHP = 3;
-heartRowX = 1000;
+heartRowX = 1050;
 heartRowY = 100;
 heartOffset = 100;
 
@@ -49,10 +50,10 @@ handMaxWidth = 800;   // hard limit: left edge of first card to right edge of la
 
 buttonScale = 1;
 
-numberUpButton = new Button(
-    room_width / 2,
+hitButton = new Button(
+    room_width / 2.5 *1.5,
     room_height / 4 * 3,
-    260 * buttonScale,
+    200 * buttonScale,
     70 * buttonScale,
     "Hit",
     {
@@ -61,6 +62,26 @@ numberUpButton = new Button(
         squash: true,
         sparks: true,
         onClick: method(id, numberUp)
+    }
+);
+
+standButton = new Button(
+    room_width / 2.5 *1,
+    room_height / 4 * 3,
+    200 * buttonScale,
+    70 * buttonScale,
+    "Stand",
+    {
+        effects: false,
+        grow: true,
+        squash: true,
+        sparks: true,
+		color:      make_color_rgb(50, 170, 80),   // Button reads "color", not "baseCol"
+		hoverColor: make_color_rgb(90, 215, 120),
+        onClick: method(id, function(){
+			number++;
+			standFadeTimer = standFadeLength; // shape goes gray, then comes back in the new colour
+		})
     }
 );
 
@@ -115,13 +136,16 @@ function numberColour(_index) {
 
 lastNumber = number; //for colour switching
 
+standFadeLength = 30;  // frames the shape stays gray after Stand (includes the ~9 frame fade in)
+standFadeTimer  = 0;
+
 
 // Both cubes spin round one fixed, slightly tilted axis: a single axis turns at an even
 // rate, so the motion reads as one continuous spin (three-axis tumbling rocks).
 var _spin = { colour: numberColour(0), style: "axis", axis: [0.2, 0.8, 0.5], speed: 0, solid: true };   // solid: false shows every edge
 wireCubes = [
-	new WireVFX(x, y, 64, _spin),
-	new WireVFX(x, y, 64, { colour: _spin.colour, style: "axis", axis: _spin.axis, speed: 0, solid: _spin.solid, ax: -45, ay: -45, az: -35 })
+	new WireVFX(x, y, 128, _spin),
+	new WireVFX(x, y, 128, { colour: _spin.colour, style: "axis", axis: _spin.axis, speed: 0, solid: _spin.solid, ax: -45, ay: -45, az: -35 })
 ];
 
 #endregion
@@ -146,7 +170,7 @@ function numberUp() {
     if (!shopActive) {
 
         number++;
-		screenShake(numberIndex*2) //change when switching values to the switched value
+		screenShake(global.numberIndex*2) //change when switching values to the switched value
 		
         if (number mod 11 == 0) {
             shopActive = true;
@@ -156,5 +180,7 @@ function numberUp() {
     }
 
 }
+
+
 
 

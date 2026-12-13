@@ -103,7 +103,7 @@ function WireVFX(_x, _y, _size, _opts = undefined) constructor {
 	y    = _y;
 	size = _size;
 
-	width = __wireOpt(_opts, "width", 2);
+	width = __wireOpt(_opts, "width", 8);
 	fade  = __wireOpt(_opts, "fade",  0.5);
 	camDepth = max(1.1, __wireOpt(_opts, "depth", 4));
 	solid    = __wireOpt(_opts, "solid", false);
