@@ -4,6 +4,8 @@ global.base_card_stats[7] = 8;
 global.card_stats = variable_clone(global.base_card_stats);
 global.card_flash = array_create(11,0); // going to be used to flash table box after card updates bonus 
 
+
+
 function pip_box(_colour, _x, _y, _width, _height, _stats){
 	//draw shadow
 	var shadowOffset = 4;

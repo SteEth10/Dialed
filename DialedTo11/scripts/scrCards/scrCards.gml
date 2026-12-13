@@ -12,7 +12,7 @@ function scrCards(){
 	0,
 	0,
 	function sevenCheck(){
-			if(global.numberIndex = 7){
+			if(global.numberIndex == 7){
 				return true;	
 			}
 			return false;
@@ -63,7 +63,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"Double or nothing",
+	"Double or Nothing",
 	15,
 	10,
 	"Choose any number. The hit now offers a 50% chance to double its payout, but a 50% chance to earn 0%",
@@ -77,7 +77,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"High five",
+	"High Five",
 	0,
 	5,
 	"$5 every hit on number 5",
@@ -244,7 +244,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"First and last",
+	"First and Last",
 	25,
 	0,
 	"First number and last number earns the median of the two number values in $ when hit",
@@ -258,7 +258,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"Triple threat",
+	"Triple Threat",
 	30,
 	5,
 	"Multiple of 3 earns 5$ per hit",
@@ -300,7 +300,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"All in",
+	"All In",
 	45,
 	30,
 	"+10$ per hit, but lose $40 if heart loss succeeds",
@@ -314,7 +314,7 @@ array_push(cards, new scrCreateCard(
 ));
 
 array_push(cards, new scrCreateCard(
-	"Borrowed time",
+	"Borrowed Time",
 	40,
 	15,
 	"+15$ per hit, but lose 7 seconds per hit",
