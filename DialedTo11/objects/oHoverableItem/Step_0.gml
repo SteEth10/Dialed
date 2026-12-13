@@ -7,7 +7,6 @@ y = animateUpdate(animUp);
 x          = lerp(x, targetX, 0.2);
 cardScale  = lerp(cardScale, targetScale, 0.2);
 
-
 //drawn size 
 itemWidth  = baseWidth  * cardScale;
 itemHeight = baseHeight * cardScale;
@@ -21,8 +20,6 @@ var cardLeft = x - layoutWidth / 2;
 mouseInCard = point_in_rectangle(mouse_x, mouse_y,
     cardLeft,                 y - layoutHeight / 2,
     cardLeft + hitStripWidth, y + layoutHeight / 2); 
-
-
 
 if (mouseOverCard) {
     // The tooltip draws on the GUI layer, so convert the item's top-center from
@@ -40,7 +37,7 @@ if (mouseOverCard) {
 } else { depth = handDepth; }
 
 // Mouse position relative to the card's origin, -1 at one edge to +1 at the other
-var mX = clamp((mouse_x - x)     / (itemWidth  / 2), -1, 1);
+var mX = clamp((mouse_x - x) / (itemWidth  / 2), -1, 1);
 var mY = clamp((mouse_y - y) / (itemHeight / 2), -1, 1);
 
 //Establish target direction
