@@ -19,6 +19,14 @@ usageTimer = 60*1;
 
 item = image_index;
 
+// name, price, description and pop-up text all come from scrItems() (scrCards.gml)
+var _data = global.items[item];
+price              = _data.price; // base price; oGame.itemPriceNow() adds inflation
+effectText         = _data.effectText;
+tooltipTitle       = _data.name;
+tooltipDescription = _data.description;
+denyTimer = 0; // 1 -> 0 after trying to buy without enough cash
+
 effectApplied = false;
 
 depth = 1;

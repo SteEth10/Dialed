@@ -1,359 +1,57 @@
-function scrCards(){
-	var cards = [];
-	
-	array_push(cards, new scrCreateCard(
-	"Lucky 7s",
-	25,
-	7,
-	"Number 7 earns an additional $7 every time it is hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function sevenCheck(){
-			if(global.numberIndex == 7){
-				return true;	
-			}
-			return false;
-	},
-	0
-));
+/// Every card the shop can offer. Effects live in oGame's checkCardBonus() and checkHit().
+/// makeCard(name, cost, bonus, description, sprite frame, { extra settings })
+function scrCards() {
+	return [
+		// numbers that pay more
+		makeCard("Lucky 7s",       20, 12, "Number 7 pays +$12.", 0),
+		makeCard("Odd Job",        20,  3, "Odd numbers pay +$3.", 1),
+		makeCard("Time Bomb",      15, 12, "Number 10 pays +$12, but hitting it costs 5 seconds.", 2, { timeCost: 5 }),
+		makeCard("Prime Time",     15,  3, "Prime numbers (2, 3, 5, 7, 11) pay +$3.", 3),
+		makeCard("High Five",      10,  5, "Number 5 pays +$5.", 5),
+		makeCard("Low Ball",        6,  4, "Number 1 pays +$4.", 6),
+		makeCard("First and Last", 20,  6, "Numbers 1 and 11 pay +$6.", 14),
+		makeCard("Triple Threat",  20,  6, "Multiples of 3 (3, 6, 9) pay +$6.", 15),
+		makeCard("Opportunist",    30,  2, "Every number pays +$2.", 8),
 
-array_push(cards, new scrCreateCard(
-	"Odd Job",
-	20,
-	2,
-	"Choose an odd number. It earns an additional $2 every time it is hit.",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	1
-));
+		// payouts on a schedule
+		makeCard("Cash Back",      15, 10, "Every 5th hit earns +$10.", 9),
+		makeCard("Month to Month", 15, 20, "Every 4th hit has a 25% chance to earn +$20.", 10),
+		makeCard("Lucky Break",    20, 10, "Every 3rd hit has a 50% chance to earn +$10.", 11),
+		makeCard("Jackpot",        30, 60, "Every 20th hit earns +$60.", 13),
 
-	array_push(cards, new scrCreateCard(
-	"Time Bomb",
-	10,
-	10,
-	"The chosen number earns an additional $10 but removes 5 seconds from the timer every time it is hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	2
-));
+		// time
+		makeCard("Slow Burn",      40,  1, "Hitting a 5 or lower adds +1 second.", 7),
+		makeCard("Clockwork",      45,  6, "Clearing a lap adds +6 more seconds.", 12),
 
-array_push(cards, new scrCreateCard(
-	"Prime Time",
-	10,
-	3,
-	"Any prime number earns an additional $3 per hit.",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	3
-));
+		// risky
+		makeCard("Double or Nothing", 15, 0, "Every hit: 50% chance to double its pay, 50% chance to earn $0.", 4),
+		makeCard("Nine Lives",     20, 15, "Number 9 pays +$15, but has a 9% chance to cost a heart.", 16, { risk: 9 }),
+		makeCard("Reaper",         35, 15, "Every number pays +$15, but every hit has an 8% chance to cost a heart.", 17, { risk: 8 }),
+		makeCard("All In",         35,  8, "Every number pays +$8, but losing a heart also costs $40.", 18, { cashLoss: 40 }),
+		makeCard("Borrowed Time",  25, 20, "Every number pays +$20, but every hit costs 1 second.", 19, { timeCost: 1 }),
+		makeCard("Blood Money",    25, 12, "Every number pays +$12, but every 12th hit costs a heart.", 21, { hitsPerHeart: 12 }),
+		makeCard("Springboard",    35,  0, "Doubles all hit pay, plus time and heart risk from cards.", 20),
+	];
+}
 
-array_push(cards, new scrCreateCard(
-	"Double or Nothing",
-	15,
-	10,
-	"Choose any number. The hit now offers a 50% chance to double its payout, but a 50% chance to earn 0%",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	4
-));
+/// Builds one card. _extra can set risk (% heart chance), timeCost (seconds), cashLoss ($) or hitsPerHeart.
+function makeCard(_name, _cost, _bonus, _description, _frame, _extra = {}) {
+	var _card = new scrCreateCard(_name, _cost, _bonus, _description, sCard, 0, 0, 0, 0, 0, _frame);
+	_card.risk         = _extra[$ "risk"]         ?? 0;
+	_card.timeCost     = _extra[$ "timeCost"]     ?? 0;
+	_card.cashLoss     = _extra[$ "cashLoss"]     ?? 0;
+	_card.hitsPerHeart = _extra[$ "hitsPerHeart"] ?? 0;
+	return _card;
+}
 
-array_push(cards, new scrCreateCard(
-	"High Five",
-	0,
-	5,
-	"$5 every hit on number 5",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function fiveCheck(){
-			if(global.numberIndex == 5){
-				return true;	
-			}
-			return false;
-	},
-	5
-));
 
-array_push(cards, new scrCreateCard(
-	"Low Ball",
-	0,
-	3,
-	"$3 every hit on number 1",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function oneCheck(){
-			if(global.numberIndex == 1){
-				return true;	
-			}
-			return false;
-	},
-	6
-));
-
-array_push(cards, new scrCreateCard(
-	"Slow Burn",
-	0,
-	2,
-	"+2 seconds every hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	7
-));
-
-array_push(cards, new scrCreateCard(
-	"Opportunist",
-	0,
-	3,
-	"+3 every hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	8
-));
-array_push(cards, new scrCreateCard(
-	"Cash Back",
-	15,
-	10,
-	"Every fifth hit earns $10",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function cashBackCheck(){
-		counter++;
-		if counter = 5 {
-			counter = 0;
-			return true
-		}
-		return false;
-	},
-	9
-));
-
-array_push(cards, new scrCreateCard(
-	"Month to Month",
-	15,
-	10,
-	"Every fifth hit earns $10",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function twentyfiveCheck(){
-		counter++;
-		if counter = 4 {
-			if irandom(3)==0{
-				counter = 0;
-				return true
-			}
-		}
-		return false;
-	},
-	10
-));
-
-array_push(cards, new scrCreateCard(
-	"Lucky Break",
-	20,
-	10,
-	"Every third hit has a 50% chance to earn 10$",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function fiftyCheck(){
-		counter++;
-		if counter = 3 {
-			if irandom(1)==0{
-				counter = 0;
-				return true
-			}
-		}
-		return false;
-	},
-	11
-));
-
-array_push(cards, new scrCreateCard(
-	"Clockwork",
-	20,
-	0,
-	"Every hit earns +1 second",
-	sCard,
-	0,
-	0,
-	1,
-	0,
-	0,
-	12
-));
-
-array_push(cards, new scrCreateCard(
-	"Jackpot",
-	30,
-	25,
-	"Every 20th hit earns an additional 25$",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	function jackpotCheck(){
-		counter++;
-		if counter = 20 {
-			counter = 0;
-			return true;
-		}
-		return false;
-	},
-	13
-));
-
-array_push(cards, new scrCreateCard(
-	"First and Last",
-	25,
-	0,
-	"First number and last number earns the median of the two number values in $ when hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	14
-));
-
-array_push(cards, new scrCreateCard(
-	"Triple Threat",
-	30,
-	5,
-	"Multiple of 3 earns 5$ per hit",
-	sCard,
-	0,
-	0,
-	0,
-	0,
-	0,
-	15
-));
-
-array_push(cards, new scrCreateCard(
-	"Nine Lives",
-	30,
-	10,
-	"Number 9 earns +10$, but at a 9% heart loss chance",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	16
-));
-
-array_push(cards, new scrCreateCard(
-	"Reaper",
-	40,
-	30,
-	"30$ per hit, but add a 50% chance to lose a heart",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	17
-));
-
-array_push(cards, new scrCreateCard(
-	"All In",
-	45,
-	30,
-	"+10$ per hit, but lose $40 if heart loss succeeds",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	18
-));
-
-array_push(cards, new scrCreateCard(
-	"Borrowed Time",
-	40,
-	15,
-	"+15$ per hit, but lose 7 seconds per hit",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	19
-));
-
-array_push(cards, new scrCreateCard(
-	"Springboard",
-	70,
-	15,
-	"Doubles dollar amount gained and lost, time gained and lost, and heart risk.",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	20
-));
-
-array_push(cards, new scrCreateCard(
-	"Blood Money",
-	25,
-	20,
-	"+20$ per hit, but lose one heart every fifth hit.",
-	sCard,
-	0,
-	1,
-	0,
-	0,
-	0,
-	21
-));
-
-return cards;
+/// The five table items, in sItems frame order: name, price, what it does, and the pop-up when used.
+function scrItems() {
+	return [
+		{ name: "The Lie", price: 4,  description: "Scrambles the current number into a random one (1-11).",  effectText: "The Lie: number scrambled" },
+		{ name: "Poison",  price: 4,  description: "Lowers the current number by 1.",                         effectText: "Poison: number -1" },
+		{ name: "Apple",   price: 5,  description: "Raises the current number by 5 (max 11).",                effectText: "Apple: number +5" },
+		{ name: "Fire",    price: 12, description: "Burns a card from your hand. Click the card to burn.",    effectText: "Fire: click a card to burn it" },
+		{ name: "Serpent", price: 5,  description: "Copies the previous number onto the current one.",        effectText: "Serpent: copied the last number" },
+	];
 }

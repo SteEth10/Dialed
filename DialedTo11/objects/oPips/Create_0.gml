@@ -1,10 +1,13 @@
-global.base_card_stats = array_create(11,1);
-global.base_card_stats[7] = 8;
+// what each number pays before cards: the number x payPerNumber (oGame is created first)
+global.base_card_stats = array_create(11, 0);
+for (var i = 0; i < 11; i++) global.base_card_stats[i] = (i + 1) * oGame.payPerNumber;
 
 global.card_stats = variable_clone(global.base_card_stats);
+global.card_stats[10] *= oGame.elevenMultiplier; // an 11 pays extra (checkCardBonus keeps this up)
 global.card_flash = array_create(11,0); // going to be used to flash table box after card updates bonus 
 
 function pip_box(_colour, _x, _y, _width, _height, _stats){
+	draw_set_font(global.fontSmall); // 11 rows only get ~29px each
 	//draw shadow
 	var shadowOffset = 4;
 	draw_set_colour(c_grey);
@@ -81,4 +84,5 @@ function pip_box(_colour, _x, _y, _width, _height, _stats){
 	
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_top);
+	draw_set_font(global.fontMain);
 }

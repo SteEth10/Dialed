@@ -1,8 +1,3 @@
-// ======================================================================
-// JUICY BUTTON
-// Needs tween script (animate, animateUpdate, Ease*, lerpAnim).
-// Paste this into a new script asset.
-//
 // USAGE
 //   Create:  btnPlay = new Button(room_width/2, 300, 260, 70, "PLAY", {
 //                onClick: method(self, function() { room_goto(rmGame); })
@@ -47,8 +42,6 @@
 //   setLabel(text)         changes the text with a little pop
 //   setBadge(n)            changes the badge with a little pop
 //   setToggled(state)      sets a toggle button's state
-// ======================================================================
-
 
 /// @desc Retargets an existing animate() struct from wherever it currently is.
 /// Call it when something CHANGES (hover in/out, press, release), not every frame.
@@ -205,6 +198,7 @@ function Button(_x, _y, _w, _h, _label, _opts = undefined) constructor {
 
 	/// @desc The button "goes off": effects + toggle + onClick. _light = smaller version for repeats.
 	fire = function(_mx, _my, _light) {
+		playClickSound();
 
 		if (toggle) setToggled(!toggled);
 

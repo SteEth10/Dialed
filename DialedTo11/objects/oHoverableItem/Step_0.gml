@@ -1,3 +1,5 @@
+if (oGame.gameOver || oGame.tutorialOpen) exit; // frozen behind the splash / game over screen
+
 //mouse can be inside several cards, oGame End Step picks the closest one
 mouseOverCard = (global.hoveredCard == id);
 

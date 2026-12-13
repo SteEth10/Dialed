@@ -1,1 +1,2 @@
 uiTooltipDraw(global.tooltip);
+drawEffectPopups();

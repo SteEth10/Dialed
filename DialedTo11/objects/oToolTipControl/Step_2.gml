@@ -1,2 +1,2 @@
 uiTooltipUpdate(global.tooltip);
-
+updateSoundClips();

@@ -1,3 +1,19 @@
+/// Loads the Monocraft pixel font (OFL licence) at the three sizes the game uses.
+/// The fonts are sprites (sFontSmall/Main/Big: one frame per character, space to ~),
+/// drawn from Monocraft at its native 9px grid and scaled x2, x3 and x5 so every
+/// font pixel is a whole number of screen pixels. Sprite fonts work the same on
+/// every platform, including the web build, where font_add() draws nothing.
+function loadFonts() {
+	var _characters = "";
+	for (var i = 32; i <= 126; i++) _characters += chr(i);
+
+	global.fontSmall = font_add_sprite_ext(sFontSmall, _characters, false, 0);
+	global.fontMain  = font_add_sprite_ext(sFontMain,  _characters, false, 0);
+	global.fontBig   = font_add_sprite_ext(sFontBig,   _characters, false, 0);
+	global.gothic    = global.fontBig;
+	draw_set_font(global.fontMain);
+}
+
 //  rounded hover tooltip: title + wrapped description, pops in with a
 //  spring, shrinks away when nothing is hovered, stays on screen.
 //
@@ -14,8 +30,8 @@
 //  during a step, the tooltip hides itself. Positions are GUI pixels.
 
 
-// Font for measuring and drawing. -1 = GameMaker's default font.
-#macro UI_TOOLTIP_FONT -1
+// Font for measuring and drawing (loaded in oGame Create).
+#macro UI_TOOLTIP_FONT global.fontSmall
 
 // Description lines wrap after this many pixels.
 #macro UI_TOOLTIP_MAX_TEXT_WIDTH 190
@@ -138,8 +154,8 @@ function uiTooltipDraw(tooltip) {
 	draw_set_valign(fa_top);
 
 	var titleTopY    = centerY - scaledHalfHeight + UI_TOOLTIP_PADDING_PIXELS * scale;
-	var titlePillHalf = (min(UI_TOOLTIP_MAX_TEXT_WIDTH, string_width(tooltip.titleText)) / 2 + 5) * scale;
-	var titlePillH    = string_height_ext(tooltip.titleText, -1, UI_TOOLTIP_MAX_TEXT_WIDTH) * scale;
+	var titlePillHalf = (string_width(tooltip.titleText) / 2 + 5) * scale; // panel is sized to the full title, so the pill can be too
+	var titlePillH    = string_height(tooltip.titleText) * scale;
 
 	draw_set_colour(c_white);
 	draw_roundrect_ext(centerX - titlePillHalf, titleTopY,
@@ -165,4 +181,158 @@ function uiTooltipDraw(tooltip) {
     draw_set_valign(fa_top);
     draw_set_colour(c_white);
     draw_set_alpha(1);
+}
+
+
+/// Draws "$price" in a small rounded tag centred on (_x, _y).
+/// The tag is gold when you can afford it and red when you can't.
+function drawPriceTag(_x, _y, _price, _canAfford) {
+	var _text = "$" + string(_price);
+	draw_set_font(global.fontSmall);
+	_x = round(_x); // whole pixels keep the pixel font sharp
+	_y = round(_y);
+
+	var _halfWidth  = string_width(_text) / 2 + 8;
+	var _halfHeight = string_height(_text) / 2 + 1;
+	var _left   = _x - _halfWidth;
+	var _top    = _y - _halfHeight;
+	var _right  = _x + _halfWidth;
+	var _bottom = _y + _halfHeight;
+
+	// tag
+	draw_set_colour(_canAfford ? make_colour_rgb(255, 205, 60) : make_colour_rgb(225, 60, 60));
+	draw_roundrect_ext(_left, _top, _right, _bottom, 10, 10, false);
+	draw_set_colour(c_black);
+	draw_roundrect_ext(_left, _top, _right, _bottom, 10, 10, true);
+
+	// price
+	draw_set_halign(fa_center);
+	draw_set_valign(fa_middle);
+	draw_text(_x, _y, _text);
+
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+	draw_set_colour(c_white);
+}
+
+/// Side-to-side offset for a "can't afford that" wobble.
+/// Set the timer to 1 on a failed buy and count it down to 0.
+function denyShake(_timer) {
+	return sin(_timer * 40) * 8 * _timer;
+}
+
+
+
+//  EFFECT POP-UPS
+//  Short lines of text in the top-left corner that float up and fade out.
+//  Call showEffectPopup("Apple: +5") whenever an effect happens.
+
+global.effectPopups = [];
+
+/// Adds a line of pop-up text.
+function showEffectPopup(_text, _colour = c_white) {
+	array_push(global.effectPopups, { text: _text, colour: _colour, life: 1 });
+}
+
+/// Draws the pop-ups (Draw GUI) and fades each one out over about 1.5 seconds.
+function drawEffectPopups() {
+	draw_set_font(global.fontSmall);
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+
+	var _lineHeight = string_height("A") + 4;
+
+	for (var i = array_length(global.effectPopups) - 1; i >= 0; i--) {
+		var _popup = global.effectPopups[i];
+
+		_popup.life -= 1 / 90;
+		if (_popup.life <= 0) {
+			array_delete(global.effectPopups, i, 1);
+			continue;
+		}
+
+		var _x = 20;
+		var _y = 30 + i * _lineHeight - (1 - _popup.life) * 24; // drifts upwards as it fades
+
+		draw_set_alpha(_popup.life);
+		draw_set_colour(c_black);
+		draw_text(_x + 2, _y + 2, _popup.text); // shadow
+		draw_set_colour(_popup.colour);
+		draw_text(_x, _y, _popup.text);
+	}
+
+	draw_set_alpha(1);
+	draw_set_colour(c_white);
+}
+
+
+//==============================================================================
+//  SOUND CLIPS
+//  The sound files start with silence (and sndButtonClick holds 4 clicks),
+//  so each sound plays just its useful slice, found from the waveforms:
+//  start = seconds into the file, length = seconds to play.
+//
+//  Ear fatigue: volumes are matched from measured loudness (the click was
+//  ~10 dB louder than the rest), sounds fade out instead of cutting off,
+//  pitches stay in a narrow range, and repeats get a slight random pitch.
+//==============================================================================
+
+global.soundClips = [];
+global.lastClickTime = 0;
+
+#macro SOUND_FADE_MS 120 // every clip fades out over this long instead of cutting off
+
+/// Plays _length seconds of _sound starting _start seconds in, then fades it out.
+function playSoundClip(_sound, _start, _length, _gain = 1, _pitch = 1) {
+	var _voice = audio_play_sound(_sound, 5, false, _gain, _start, _pitch);
+	var _endTime = current_time + (_length / _pitch) * 1000;
+	array_push(global.soundClips, { voice: _voice, fadeAt: _endTime - SOUND_FADE_MS, stopAt: _endTime, fading: false });
+	return _voice;
+}
+
+/// Fades a playing clip out early (used when a new charge interrupts the old one).
+function fadeOutSoundClip(_voice, _fadeMs = 60) {
+	for (var i = 0; i < array_length(global.soundClips); i++) {
+		var _clip = global.soundClips[i];
+		if (_clip.voice != _voice) continue;
+		audio_sound_gain(_voice, 0, _fadeMs);
+		_clip.fading = true;
+		_clip.stopAt = min(_clip.stopAt, current_time + _fadeMs);
+	}
+}
+
+/// Fades and stops clips once their slice has played. Call every step.
+function updateSoundClips() {
+	for (var i = array_length(global.soundClips) - 1; i >= 0; i--) {
+		var _clip = global.soundClips[i];
+		if (!_clip.fading && current_time >= _clip.fadeAt) {
+			audio_sound_gain(_clip.voice, 0, SOUND_FADE_MS);
+			_clip.fading = true;
+		}
+		if (current_time >= _clip.stopAt) {
+			audio_stop_sound(_clip.voice);
+			array_delete(global.soundClips, i, 1);
+		}
+	}
+}
+
+/// A tiny random pitch change so repeated sounds don't feel mechanical.
+function pitchVariety(_amount = 0.04) {
+	return 1 + random_range(-_amount, _amount);
+}
+
+// gains bring every sound's loud part to about the same level (click a bit under, it plays the most)
+function playClickSound() {
+	if (current_time - global.lastClickTime < 60) return; // no stacked clicks
+	global.lastClickTime = current_time;
+	playSoundClip(sndButtonClick, 1.82, 0.12, 0.18, pitchVariety());
+}
+function playSwooshInSound()  { playSoundClip(sndSwoosh1, 0.60, 0.70, 0.65, pitchVariety()); }
+function playSwooshOutSound() { playSoundClip(sndSwoosh2, 0.60, 0.78, 0.65, pitchVariety()); }
+
+/// Polyhedron charge-up: pitch rises gently with the number; above 7 it's the big charge.
+function playChargeSound(_number) {
+	var _pitch = 0.85 + _number * 0.03; // 0.88 at 1 up to 1.18 at 11
+	if (_number > 7) return playSoundClip(sndCharge3, 0.75, 1.80, 0.45, _pitch); // bright and loud, so quieter and shorter
+	return playSoundClip(sndCharge, 1.22, 0.96, 0.75, _pitch);
 }
