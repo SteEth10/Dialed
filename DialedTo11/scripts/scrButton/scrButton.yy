@@ -7,8 +7,6 @@
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
