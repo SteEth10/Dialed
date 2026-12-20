@@ -36,6 +36,8 @@ if (!shopActive) {
 }
 standButton.draw();
 
+//ditherSet();
+
 for (var i = 0; i < array_length(wireCubes); i++) {
 	wireCubes[i].draw();
 }
@@ -48,6 +50,8 @@ draw_roundrect_colour(
 	c_gray, c_gray,
 	false
 );
+
+shader_reset();
 
 endShopButton.draw();
 
@@ -96,7 +100,6 @@ var arrayString = "";
 for (var i = 0; i < array_length(global.numberArray); i++) {
 	arrayString = arrayString  + string(global.numberArray[i]) + ">";
 }
-
 
 draw_text( room_width/4*2.8, room_height/4*3, "My Dice Pips: \n" + arrayString);
 /*

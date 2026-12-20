@@ -26,7 +26,7 @@ cardInflation    = 0.2;  // card prices rise 20% each lap
 timer = 60;
 cash = 0;
 
-// score: seconds played x hits, best score saved to save.ini
+// score: seconds played x hits, best score saved to tetrahedron_save.ini
 timePlayed = 0;
 hitCount   = 0;
 finalScore = 0;
@@ -36,7 +36,7 @@ if (!variable_global_exists("tutorialSeen")) global.tutorialSeen = false;
 tutorialOpen = !global.tutorialSeen;
 gameOverReason = "";
 isNewHighScore = false;
-ini_open("save.ini");
+ini_open("tetrahedron_save.ini");
 highScore = ini_read_real("scores", "high", 0);
 ini_close();
 HP = 3;
@@ -500,7 +500,7 @@ function endGame(_reason) {
 
 	if (isNewHighScore) {
 		highScore = finalScore;
-		ini_open("save.ini");
+		ini_open("tetrahedron_save.ini");
 		ini_write_real("scores", "high", highScore);
 		ini_close();
 	}

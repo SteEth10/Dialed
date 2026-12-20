@@ -114,3 +114,5 @@ draw_vertex_texture(x + screen[3][0], y + screen[3][1], 0, 1);
 draw_primitive_end();
 #endregion
 }
+
+
